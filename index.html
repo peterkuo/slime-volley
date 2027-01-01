@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="author" content="TaiOne">
+  <meta name="theme-color" content="#0284c7">
+  <meta name="description" content="Slime Volley — 1v1 retro arcade beach volleyball with jump smashes, solo AI, 2P local keyboard duel, and 8-bit chiptune.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Slime Volley">
+  <meta property="og:description" content="First to 7 points! Move, jump, and spike the ball over the net against AI or a friend on the same keyboard.">
+  <title>Slime Volley</title>
+  <!-- web:head -->
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icons/app-192.png">
+  <link rel="apple-touch-icon" href="./icons/app-180.png">
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./version.js"></script>
+  <script defer src="./locales.js"></script>
+  <script defer src="./engine.js"></script>
+  <script defer src="./audio.js"></script>
+  <script defer src="./app.js"></script>
+  <script defer src="./site.js"></script>
+  <script defer src="./download.js"></script>
+  <script defer src="./versions.js"></script>
+  <!-- /web:head -->
+</head>
+<body data-theme="beach">
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <strong data-text="appTitle">Slime Volley</strong>
+        <span class="meta-line" dir="ltr"><small id="version"></small> · by TaiOne</span>
+      </div>
+      <div class="top-actions">
+        <button id="themeToggle" type="button" class="pill-btn" aria-label="Switch visual theme">SUN</button>
+        <button id="muteBtn" type="button" class="icon-btn" aria-label="Toggle sound" aria-pressed="false">
+          <svg id="iconSoundOn" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+          </svg>
+          <svg id="iconSoundOff" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden>
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <line x1="23" y1="9" x2="17" y2="15"></line>
+            <line x1="17" y1="9" x2="23" y2="15"></line>
+          </svg>
+        </button>
+        <button id="fullscreenBtn" type="button" class="icon-btn" aria-label="Fullscreen" title="Fullscreen (F)">⛶</button>
+        <button id="help" type="button" class="icon-btn" aria-label="Help" aria-haspopup="dialog">?</button>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <section class="stage-col" aria-label="Beach volleyball court">
+        <button id="fsExitBtn" type="button" class="fs-exit-btn" hidden>✕</button>
+        <div class="mobile-hud" aria-live="off">
+          <div class="mh-item">
+            <span class="mh-label">P1</span>
+            <output id="mP1Val" class="num" dir="ltr">0</output>
+          </div>
+          <div class="mh-item">
+            <span class="mh-label" data-text="firstTo">First to 7</span>
+            <output id="mTargetVal" class="num" dir="ltr">7</output>
+          </div>
+          <div class="mh-item">
+            <span class="mh-label" id="mP2Label">AI</span>
+            <output id="mP2Val" class="num" dir="ltr">0</output>
+          </div>
+        </div>
+
+        <div class="stage-wrap">
+          <canvas id="court" width="480" height="300" role="img" aria-label="1v1 retro beach volleyball court"></canvas>
+        </div>
+
+        <div class="pad-bar">
+          <div class="pad-group">
+            <button id="btnLeft" type="button" class="pad-btn" aria-label="Move left">◀</button>
+            <button id="btnRight" type="button" class="pad-btn" aria-label="Move right">▶</button>
+          </div>
+          <div class="pad-group">
+            <button id="btnJump" type="button" class="pad-btn act-btn" data-text="jump">JUMP</button>
+            <button id="btnSmash" type="button" class="pad-btn smash-btn" data-text="smash">SMASH</button>
+          </div>
+        </div>
+      </section>
+
+      <aside class="side-panel" aria-label="Match controls and scoreboard">
+        <div class="card mode-card">
+          <div class="seg-group" role="group" aria-label="Match mode">
+            <button id="modeAi" type="button" class="seg-btn active" aria-pressed="true" data-text="vsAi">vs AI</button>
+            <button id="mode2p" type="button" class="seg-btn" aria-pressed="false" data-text="vs2p">2P Keys</button>
+          </div>
+        </div>
+
+        <div class="card telemetry-card">
+          <div class="stat-grid">
+            <div class="stat-cell">
+              <span class="stat-label">P1</span>
+              <output id="p1Val" class="stat-num num" dir="ltr">0</output>
+            </div>
+            <div class="stat-cell">
+              <span class="stat-label" id="p2Label">AI</span>
+              <output id="p2Val" class="stat-num num" dir="ltr">0</output>
+            </div>
+          </div>
+        </div>
+
+        <div class="card action-card">
+          <button id="resetBtn" type="button" class="secondary-btn" data-text="newGame">Rematch</button>
+          <button id="share" type="button" class="share-btn" data-text="shareChallenge">Share</button>
+        </div>
+
+        <div class="card info-card">
+          <p class="desk-keys" data-text="deskKeys">P1: A/D Move · W Jump · Space Smash | P2: ←/→ · ↑ · Enter</p>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <div id="resultOverlay" class="stage-overlay" hidden>
+    <div class="overlay-card">
+      <h2 class="overlay-title" id="resultTitle" data-text="victory">P1 Wins!</h2>
+      <p class="overlay-sub"><strong id="finalScoreVal" class="num" dir="ltr">7 - 0</strong></p>
+      <div class="overlay-actions">
+        <button id="playAgainBtn" type="button" class="primary-btn" data-text="playAgain">Play Again</button>
+        <button id="overlayShareBtn" type="button" class="secondary-btn" data-text="shareChallenge">Share</button>
+      </div>
+    </div>
+  </div>
+
+  <dialog aria-labelledby="guide">
+    <form method="dialog" class="dialog-head">
+      <h2 id="guide" data-text="help">Help</h2>
+      <button id="close" aria-label="Close">×</button>
+    </form>
+    <div class="lang-row">
+      <label for="language" data-text="language">Language</label>
+      <select id="language" aria-label="Language"></select>
+    </div>
+    <div class="how-to">
+      <h3 data-text="howToTitle">How to play</h3>
+      <ul>
+        <li data-text="ruleMove">Move left/right and jump to bounce the volleyball over the net; first player to 7 points wins!</li>
+        <li data-text="ruleSmash">Press SMASH (Space / Enter) while airborne near the ball to fire a blazing spike!</li>
+        <li data-text="ruleHistory">History Card: Inspired by late-90s PC classroom 1v1 beach volleyball hits where two friends shared one keyboard.</li>
+      </ul>
+    </div>
+    <!-- web:install -->
+    <button id="update" type="button" data-text="checkUpdate" hidden>Check for updates and install</button>
+    <p data-text="browserUpdates"></p>
+    <span id="updateStatus" role="status"></span>
+    <a id="offline" href="./offline.html" download="slime-volley.html">
+      <span data-text="download">Download offline HTML</span> <small dir="ltr">Ctrl+S · ⌘S</small>
+    </a>
+    <p data-text="downloadHelp"></p>
+    <details id="versions">
+      <summary data-text="pastTitle">Version history</summary>
+      <div class="current-version"><span data-text="pastCurrent">Current version</span> <bdi id="activeVersion" dir="ltr"></bdi></div>
+      <p data-text="pastHint"></p>
+      <p id="versionNotice" role="status" hidden></p>
+      <ul id="pastVersions"></ul>
+      <button id="allVersions" type="button" data-text="pastAll" hidden>Show all versions</button>
+    </details>
+    <h3>iPhone / iPad</h3>
+    <p data-text="installApple"></p>
+    <h3>Android</h3>
+    <p data-text="installAndroid"></p>
+    <!-- /web:install -->
+    <footer>
+      <p data-text="author"></p>
+      <div class="footer-links">
+        <a id="moreApps" href="https://peterkuo.github.io/webApps/" target="_blank" rel="noopener noreferrer" data-text="moreApps">More apps by TaiOne ↗</a>
+        <a id="feedback" href="https://peterkuo.github.io/webApps/feedback/?app=slime-volley&amp;lang=en" target="_blank" rel="noopener noreferrer" data-text="feedback">Report issue / suggestion / wish</a>
+        <a href="./LICENSE" dir="ltr">© 2026 TaiOne · MIT License</a>
+      </div>
+    </footer>
+  </dialog>
+  <div id="toast" popover="manual" role="status" aria-live="polite"></div>
+</body>
+</html>

@@ -1,0 +1,15 @@
+{
+  "name": "Slime Volley",
+  "short_name": "Slime Volley",
+  "description": "1v1 retro arcade beach volleyball with jump smashes, solo AI, 2P local keyboard duel, and 8-bit chiptune.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0284c7",
+  "theme_color": "#0284c7",
+  "icons": [
+    { "src": "./icons/app-180.png", "sizes": "180x180", "type": "image/png" },
+    { "src": "./icons/app-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "./icons/app-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

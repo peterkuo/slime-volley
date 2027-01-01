@@ -1,0 +1,119 @@
+{
+  "schemaVersion": 1,
+  "status": "confirmed",
+  "device": "general",
+  "checkedVersion": "v001",
+  "sources": [
+    {
+      "id": "devices",
+      "kind": "approved",
+      "source": "docs/HANDOFF.md",
+      "section": "devices",
+      "scope": "一般全裝置工具的共同起點",
+      "reason": "依實際用途確認手機虛擬方向殺球鍵與桌面單／雙人鍵盤操作",
+      "version": "R219 r3"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "main",
+      "name": "左右移動跳躍殺球搶先得 7 分",
+      "sources": [
+        "devices"
+      ],
+      "environments": [
+        {
+          "id": "phone",
+          "level": "primary",
+          "mobile": true,
+          "inputs": [
+            "touch"
+          ],
+          "hardware": [],
+          "orientation": "portrait",
+          "css": {
+            "min": [
+              360,
+              740
+            ],
+            "sample": [
+              390,
+              844
+            ],
+            "max": [
+              1024,
+              1366
+            ]
+          },
+          "dpr": [
+            1
+          ],
+          "minimum": "可透過下方左右、跳躍、殺球鍵對戰 AI",
+          "fallback": "保留可讀內容及可用操作",
+          "reason": "行動直向操作"
+        },
+        {
+          "id": "landscape",
+          "level": "primary",
+          "mobile": true,
+          "inputs": [
+            "touch"
+          ],
+          "hardware": [],
+          "orientation": "landscape",
+          "css": {
+            "min": [
+              740,
+              360
+            ],
+            "sample": [
+              844,
+              390
+            ],
+            "max": [
+              1366,
+              1024
+            ]
+          },
+          "dpr": [
+            1
+          ],
+          "minimum": "橫向完整顯示球場與操作鍵列",
+          "fallback": "保留可讀內容及可用操作",
+          "reason": "旋轉後仍可完成操作"
+        },
+        {
+          "id": "desktop",
+          "level": "primary",
+          "mobile": false,
+          "inputs": [
+            "mouse",
+            "keyboard"
+          ],
+          "hardware": [],
+          "orientation": "any",
+          "css": {
+            "min": [
+              640,
+              480
+            ],
+            "sample": [
+              1280,
+              800
+            ],
+            "max": [
+              1920,
+              1080
+            ]
+          },
+          "dpr": [
+            1
+          ],
+          "minimum": "支援單人 AI 與雙人同機鍵盤對戰",
+          "fallback": "保留可讀內容及可用操作",
+          "reason": "桌面與分割視窗"
+        }
+      ]
+    }
+  ]
+}
